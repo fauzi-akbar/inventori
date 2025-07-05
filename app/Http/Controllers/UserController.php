@@ -42,7 +42,8 @@ class UserController extends Controller
             'role' => 'required', 
             'hp' => 'required|min:10|max:13', 
             'password' => 'required|min:4|confirmed', 
-            'foto' => 'image|mimes:jpeg,jpg,png,gif|file|max:1024', 
+            'foto' => 'image|mimes:jpeg,jpg,png,gif|file|max:1024',
+            'alamat' => 'required|max:255', 
         ], $messages = [ 
             'foto.image' => 'Format gambar gunakan file dengan ekstensi jpeg, jpg, png, atau gif.', 
             'foto.max' => 'Ukuran file gambar Maksimal adalah 1024 KB.' 
@@ -107,7 +108,8 @@ class UserController extends Controller
           'role' => 'required', 
           'status' => 'required', 
           'hp' => 'required|min:10|max:13', 
-          'foto' => 'image|mimes:jpeg,jpg,png,gif|file|max:1024', 
+          'foto' => 'image|mimes:jpeg,jpg,png,gif|file|max:1024',
+          'alamat' => 'required|max:255', 
         ]; 
         $messages = [ 
           'foto.image' => 'Format gambar gunakan file dengan ekstensi jpeg, jpg, png, atau gif.', 

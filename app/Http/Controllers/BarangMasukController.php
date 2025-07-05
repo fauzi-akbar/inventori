@@ -13,11 +13,16 @@ class BarangMasukController extends Controller
     // Tampilkan data barang masuk
     public function index()
     {
-        $barangMasuk = BarangMasuk::with('produk')->orderBy('created_at', 'desc')->get();
-        return view('backend.barang_masuk.index', [
-            'judul' => 'Data Barang Masuk',
-            'barangMasuk' => $barangMasuk,
-        ]);
+    $barangMasuk = BarangMasuk::with(['produk', 'user'])
+        ->orderBy('created_at', 'desc')
+        ->get()
+        ->sortByDesc('created_at')
+        ->groupBy('kode_transaksi'); // Kuncinya di sini
+
+    return view('backend.barang_masuk.index', [
+        'barangMasuk' => $barangMasuk,
+        'judul' => 'Data Barang Masuk'
+    ]);
     }
 
     // Tampilkan form tambah barang masuk
@@ -25,51 +30,58 @@ class BarangMasukController extends Controller
     {
         $produk = Produk::orderBy('nama_produk', 'asc')->get();
         return view('backend.barang_masuk.create', [
-            'judul' => 'Tambah Barang Masuk',
+            'judul' => 'Form Barang Masuk',
             'produk' => $produk,
         ]);
     }
 
     // Simpan data barang masuk
+    // Simpan data barang masuk (multiple produk sekaligus)
     public function store(Request $request)
     {
     $request->validate([
-        'produk_id' => 'required|exists:produk,id',
-        'jumlah' => 'required|numeric|min:1',
-        'keterangan' => 'nullable|string',
-        'alamat' => 'required|string|max:255',
-        'no_telp' => 'required|string|max:20',
+        'produk_id.*'    => 'required|exists:produk,id',
+        'jumlah.*'       => 'required|numeric|min:1',
+        'harga_satuan.*' => 'required|numeric',
+        'total_harga.*'  => 'required|numeric',
+        'alamat'         => 'required|string|max:255',
+        'no_telp'        => 'required|string|max:20',
+        'tanggal_masuk'  => 'required|date',
+        'keterangan'     => 'nullable|string',
     ]);
 
-    $produk = Produk::findOrFail($request->produk_id);
-    $hargaSatuan = $produk->harga;
-    $totalHarga = $hargaSatuan * $request->jumlah;
-
-    // Jika admin, langsung approve
     $status = Auth::user()->role == 0 ? 'approved' : 'pending';
 
-    // Simpan 1x saja, lengkap
-    BarangMasuk::create([
-        'produk_id'    => $request->produk_id,
-        'alamat'       => $request['alamat'],
-        'no_telp'      => $request['no_telp'],
-        'jumlah'       => $request->jumlah,
-        'harga_satuan' => $hargaSatuan,
-        'total_harga'  => $totalHarga,
-        'keterangan'   => $request->keterangan,
-        'status'       => $status,
-        'user_id'      => Auth::id(),
-    ]);
+    foreach ($request->produk_id as $index => $produk_id) {
+        $produk = Produk::findOrFail($produk_id);
 
-    // Jika status langsung disetujui, update stok produk
-    if ($status === 'approved') {
-        $produk->stok += $request->jumlah;
-        $produk->save();
+    $kodeTransaksi = 'TRX-' . date('YmdHis') . '-' . uniqid();    
+        // Simpan data barang masuk
+        BarangMasuk::create([
+            'kode_transaksi' => $kodeTransaksi,
+            'produk_id'     => $produk_id,
+            'jumlah'        => $request->jumlah[$index],
+            'harga_satuan'  => $request->harga_satuan[$index],
+            'total_harga'   => $request->total_harga[$index],
+            'alamat'        => $request->alamat,
+            'no_telp'       => $request->no_telp,
+            'tanggal_masuk' => $request->tanggal_masuk,
+            'keterangan'    => $request->keterangan,
+            'status'        => $status,
+            'user_id'       => Auth::id(),
+        ]);
+
+        // Update stok jika disetujui langsung
+        if ($status === 'approved') {
+            $produk->stok += $request->jumlah[$index];
+            $produk->total_barang_masuk += $request->jumlah[$index]; // jika kamu punya kolom ini
+            $produk->save();
+        }
     }
 
     return redirect()->route('barang-masuk.index')->with('success', $status === 'approved'
-        ? 'Barang masuk berhasil ditambahkan.'
-        : 'Data berhasil ditambahkan dan menunggu konfirmasi admin.');
+        ? 'Semua barang masuk berhasil ditambahkan dan stok diperbarui.'
+        : 'Permintaan berhasil dikirim dan menunggu persetujuan admin.');
     }
 
 

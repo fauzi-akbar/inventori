@@ -210,11 +210,13 @@
    @php
     use App\Models\BarangMasuk;
     use App\Models\KeluarBarang;
+    use App\Models\PurchaseOrder;
     use Illuminate\Support\Facades\Auth;
 
     $user = Auth::user();
     $notifBarangMasuk = collect();
     $notifBarangKeluar = collect();
+    $notifPOBaru = collect();
     $totalNotif = 0;
 
     if ($user && $user->role == 0) {
@@ -230,10 +232,17 @@
 
         $totalNotif = $notifBarangMasuk->count() + $notifBarangKeluar->count();
     }
+    if ($user && $user->role == 3) { // 3 = pemasok
+    $notifPOBaru = PurchaseOrder::with('produk')
+        ->where('status', 'menunggu')
+        ->latest()
+        ->get();
+    $totalNotif += $notifPOBaru->count();
+    }
 @endphp
 
 <ul class="navbar-nav mr-auto">
-    @if(auth()->check() && $user->role == 0)
+    @if(auth()->check() && in_array($user->role, [0, 3]))
         <li class="nav-item dropdown">
             <a class="nav-link position-relative" data-bs-toggle="dropdown" href="#">
                 <i class="fas fa-bell fa-lg text-white"></i>
@@ -270,6 +279,19 @@
                     <li><hr class="dropdown-divider"></li>
                 @empty
                     <li><span class="dropdown-item small text-muted">Tidak ada permintaan keluar</span></li>
+                @endforelse
+                {{-- Notifikasi PO Baru --}}
+                @forelse ($notifPOBaru->take(10)->groupBy('kode_po') as $kodePo => $poList)
+                    <li>
+                        <a class="dropdown-item small" href="{{ route('po.show', $kodePo) }}">
+                            <strong>PO Baru:</strong> {{ $kodePo }}<br>
+                            Tanggal: {{ $poList->first()->created_at->format('d-m-Y H:i') }}<br>
+                            <span class="text-muted">Klik untuk detail</span>
+                        </a>
+                    </li>
+                <li><hr class="dropdown-divider"></li>
+                @empty
+                    <li><span class="dropdown-item small text-muted">Tidak ada PO baru</span></li>
                 @endforelse
 
                 <li class="text-center">
@@ -335,6 +357,8 @@
                                 <li class="sidebar-item"><a href="{{ route('keluar-barang.index') }}" class="sidebar-link"><i class="mdi mdi-chevron-right"></i><span class="hide-menu">  Barang Keluar </span></a>
                                 </li>
                             </ul>
+                        </li>
+                        <li class="sidebar-item"> <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{ route('po.index') }}" aria-expanded="false"><i class="mdi mdi-apps"></i><span class="hide-menu">Purchase Order </span></a>
                         </li>
                         @if(Auth::user()->role == 0 || Auth::user()->role == 1) <!-- Hanya Admin dan Super Admin yang dapat melihat menu ini -->
                         <li class="sidebar-item"> <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false"><i class="mdi mdi-receipt"></i><span class="hide-menu">Laporan </span></a> 
@@ -514,6 +538,7 @@
                 console.error(error); 
             }); 
     </script>
+    @stack('scripts')
 </body>
 
 </html>

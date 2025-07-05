@@ -26,6 +26,7 @@ class User extends Authenticatable
         'password',
         'hp',
         'foto',
+        'alamat',
     ]; 
 
     public function user() 

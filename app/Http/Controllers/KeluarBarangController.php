@@ -25,67 +25,66 @@ class KeluarBarangController extends Controller
     {
         $produk = Produk::orderBy('nama_produk', 'asc')->get();
         return view('backend.v_keluar_barang.create', [
-            'judul' => 'Ajukan Permohonan Barang Keluar',
+            'judul' => 'Form Pemesanan',
             'produk' => $produk,
         ]);
     }
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'produk_id'     => 'required|exists:produk,id',
-            'jumlah'        => 'required|integer|min:1',
-            'harga_jual'    => 'required|numeric|min:0',
-            'total_harga'   => 'required|numeric|min:0',
-            'keterangan'    => 'nullable|string|max:255',
-            'alamat'        => 'required|string|max:255',
-            'no_telp'       => 'required|string|max:20',
-        ]);
+    $validated = $request->validate([
+        'produk_id'     => 'required|array',
+        'produk_id.*'   => 'exists:produk,id',
+        'jumlah'        => 'required|array',
+        'jumlah.*'      => 'integer|min:1',
+        'harga_jual' => 'required|array',
+        'harga_jual.*' => 'numeric|min:0',
+        'total_harga'   => 'required|array',
+        'total_harga.*' => 'numeric|min:0',
+        'keterangan'    => 'nullable|string|max:255',
+        'alamat'        => 'required|string|max:255',
+        'no_telp'       => 'required|string|max:20',
+        'tanggal_keluar'=> 'required|date',
+    ]);
 
-        $produk = Produk::findOrFail($validated['produk_id']);
+    $isAdmin = auth()->user()->role == 0;
+    $user_id = auth()->id();
 
-        // ADMIN
-        if (auth()->user()->role == 0) {
-            if ($produk->stok < $validated['jumlah']) {
-                return back()->withErrors(['jumlah' => 'Stok tidak mencukupi'])->withInput();
-            }
+    foreach ($validated['produk_id'] as $index => $produk_id) {
+        $produk = Produk::findOrFail($produk_id);
+        $jumlah = $validated['jumlah'][$index];
 
-            $produk->stok -= $validated['jumlah'];
-            $produk->save();
-
-            $keluar = KeluarBarang::create([
-                'produk_id'   => $validated['produk_id'],
-                'jumlah'      => $validated['jumlah'],
-                'keterangan'  => $validated['keterangan'],
-                'harga_jual'  => $validated['harga_jual'],
-                'total_harga' => $validated['total_harga'],
-                'user_id'     => auth()->id(),
-                'alamat'      => $validated['alamat'],
-                'no_telp'     => $validated['no_telp'],
-                'status'      => 'selesai',
-            ]);
-        } else {
-            // CUSTOMER
-            $keluar = KeluarBarang::create([
-                'produk_id'   => $validated['produk_id'],
-                'jumlah'      => $validated['jumlah'],
-                'keterangan'  => $validated['keterangan'],
-                'harga_jual'  => $validated['harga_jual'],
-                'total_harga' => $validated['total_harga'],
-                'user_id'     => auth()->id(),
-                'alamat'      => $validated['alamat'],
-                'no_telp'     => $validated['no_telp'],
-                'status'      => 'diproses',
-            ]);
+        if ($produk->stok < $jumlah) {
+            return back()->withErrors(['jumlah' => 'Stok tidak mencukupi untuk produk: ' . $produk->nama_produk])->withInput();
         }
 
-        // Generate nomor resi setelah data berhasil disimpan
-        $random = strtoupper(Str::random(7));
-        $keluar->nomor_resi = 'RESI-' . $random . '-' . str_pad($keluar->id, 5, '0', STR_PAD_LEFT);
-        $keluar->save();
+        $status = $isAdmin ? 'selesai' : 'diproses';
 
-        return redirect()->route('keluar-barang.index')->with('success', 'Permintaan barang keluar berhasil diajukan.');
+        if ($isAdmin) {
+            $produk->stok -= $jumlah;
+            $produk->save();
+        }
+
+        $keluar = KeluarBarang::create([
+            'produk_id'     => $produk_id,
+            'jumlah'        => $jumlah,
+            'harga_jual'    => $validated['harga_jual'][$index],
+            'total_harga'   => $validated['total_harga'][$index],
+            'keterangan'    => $validated['keterangan'],
+            'alamat'        => $validated['alamat'],
+            'no_telp'       => $validated['no_telp'],
+            'user_id'       => $user_id,
+            'status'        => $status,
+            'tanggal_keluar'=> $validated['tanggal_keluar'],
+        ]);
+
+        $keluar->nomor_resi = 'RESI-' . strtoupper(Str::random(6)) . '-' . str_pad($keluar->id, 4, '0', STR_PAD_LEFT);
+        $keluar->save();
     }
+
+    return redirect()->route('keluar-barang.index')->with('success', 'Permintaan barang keluar berhasil diajukan.');
+    }
+
 
     public function edit($id)
     {

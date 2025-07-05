@@ -11,75 +11,73 @@
                 <form action="{{ route('keluar-barang.store') }}" method="POST">
                     @csrf
 
-                    {{-- Nama Pengaju --}}
+                    {{-- User Info --}}
                     <div class="mb-3">
-                        <label for="user_name" class="form-label">Nama</label>
+                        <label class="form-label">Nama Pengaju</label>
                         <input type="text" class="form-control" value="{{ Auth::user()->nama }}" readonly>
                     </div>
 
-                    {{-- Alamat --}}
                     <div class="mb-3">
-                        <label for="alamat" class="form-label">Alamat</label>
-                        <input type="text" name="alamat" class="form-control" required>
+                        <label class="form-label">Alamat</label>
+                        <input type="text" name="alamat" class="form-control" value="{{ Auth::user()->alamat }}" readonly>
                     </div>
 
                     <div class="mb-3">
-                        <label for="no_telp" class="form-label">No. Telepon</label>
-                        <input type="text" name="no_telp" class="form-control" required>
+                        <label class="form-label">No. Telepon</label>
+                        <input type="text" name="no_telp" class="form-control" value="{{ Auth::user()->hp }}" readonly>
                     </div>
 
-                    {{-- Produk --}}
                     <div class="mb-3">
-                        <label for="produk_id" class="form-label">Pilih Produk</label>
-                        <select name="produk_id" id="produk_id" class="form-control" required onchange="updateHarga()">
-                            <option value="" disabled selected>-- Pilih Produk --</option>
-                            @foreach ($produk as $item)
-                                <option value="{{ $item->id }}" data-harga="{{ $item->harga_jual }}" data-stok="{{ $item->stok }}">
-                                    {{ $item->nama_produk }} (Stok: {{ $item->stok }}) - Rp {{ number_format($item->harga_jual, 0, ',', '.') }}
-                                </option>
-                            @endforeach
-                        </select>
+                        <label class="form-label">Tanggal Keluar</label>
+                        <input type="date" name="tanggal_keluar" class="form-control" value="{{ date('Y-m-d') }}" required>
                     </div>
 
-                    {{-- Harga Jual --}}
-                    <div class="mb-3">
-                        <label for="harga_satuan" class="form-label">Harga Jual (Rp)</label>
-                        <input type="number" name="harga_jual" id="harga_satuan" class="form-control" readonly>
-                    </div>
+                    {{-- Tabel Produk Dinamis --}}
+                    <table class="table table-bordered" id="produkTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Produk</th>
+                                <th>Harga Jual (Rp)</th>
+                                <th>Jumlah</th>
+                                <th>Total Harga (Rp)</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="produkBody">
+                            <tr>
+                                <td>
+                                    <select name="produk_id[]" class="form-control produk-select" onchange="updateHarga(this)">
+                                        <option value="" disabled selected>-- Pilih Produk --</option>
+                                        @foreach ($produk as $item)
+                                            <option value="{{ $item->id }}" data-harga="{{ $item->harga_jual }}" data-stok="{{ $item->stok }}">
+                                                {{ $item->nama_produk }} (Stok: {{ $item->stok }})
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </td>
+                                <td><input type="number" name="harga_jual[]" class="form-control harga-satuan" readonly></td>
+                                <td><input type="number" name="jumlah[]" class="form-control jumlah" min="1" oninput="hitungTotal(this)"></td>
+                                <td><input type="number" name="total_harga[]" class="form-control total-harga" readonly></td>
+                                <td><button type="button" class="btn btn-danger" onclick="hapusBaris(this)">Hapus</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
 
-                    {{-- Jumlah --}}
-                    <div class="mb-3">
-                        <label for="jumlah" class="form-label">Jumlah Keluar</label>
-                        <input type="number" name="jumlah" id="jumlah" class="form-control" min="1" placeholder="Masukkan jumlah barang keluar" required oninput="hitungTotal()">
-                        <small id="stok-info" class="text-muted"></small>
-                    </div>
-
-                    {{-- Total Harga --}}
-                    <div class="mb-3">
-                        <label for="total_harga" class="form-label">Total Harga (Rp)</label>
-                        <input type="number" name="total_harga" id="total_harga" class="form-control" readonly>
-                    </div>
-
-                    {{-- Tanggal Keluar --}}
-                    <div class="mb-3">
-                        <label for="tanggal_keluar" class="form-label">Tanggal Keluar</label>
-                        <input type="date" name="tanggal_keluar" id="tanggal_keluar" class="form-control" value="{{ date('Y-m-d') }}" required>
-                    </div>
+                    <button type="button" class="btn btn-success mb-3" onclick="tambahBaris()">+ Tambah Produk</button>
 
                     {{-- Keterangan --}}
                     <div class="mb-3">
-                        <label for="keterangan" class="form-label">Keterangan</label>
-                        <textarea name="keterangan" id="keterangan" class="form-control" rows="3" placeholder="Masukkan keterangan tambahan (opsional)"></textarea>
+                        <label class="form-label">Keterangan</label>
+                        <textarea name="keterangan" class="form-control" rows="3" placeholder="Masukkan keterangan (opsional)"></textarea>
                     </div>
 
-                    {{-- Info untuk Customer --}}
                     @if(Auth::user()->role == 2)
                         <div class="alert alert-info">
-                            <strong>Catatan:</strong> Permintaan Anda akan ditinjau terlebih dahulu oleh Admin sebelum dikonfirmasi.
+                            <strong>Catatan:</strong> Permintaan Anda akan ditinjau oleh Admin sebelum dikonfirmasi.
                         </div>
                     @endif
 
-                    {{-- Tombol Aksi --}}
+                    {{-- Aksi --}}
                     <div class="d-flex justify-content-between">
                         <a href="{{ route('keluar-barang.index') }}" class="btn btn-secondary">Batal</a>
                         <button type="submit" class="btn btn-danger">
@@ -87,7 +85,6 @@
                         </button>
                     </div>
 
-                    {{-- Hidden User ID --}}
                     <input type="hidden" name="user_id" value="{{ Auth::id() }}">
                 </form>
             </div>
@@ -95,24 +92,38 @@
     </div>
 </div>
 
-{{-- Script Perhitungan --}}
+{{-- JavaScript --}}
 <script>
-    function updateHarga() {
-        const select = document.getElementById('produk_id');
-        const selected = select.options[select.selectedIndex];
-        const harga = selected.getAttribute('data-harga');
-        const stok = selected.getAttribute('data-stok');
+function updateHarga(selectElement) {
+    const selected = selectElement.options[selectElement.selectedIndex];
+    const harga = selected.getAttribute('data-harga') || 0;
+    const row = selectElement.closest('tr');
+    row.querySelector('.harga-satuan').value = harga;
+    hitungTotal(row.querySelector('.jumlah'));
+}
 
-        document.getElementById('harga_satuan').value = harga;
-        document.getElementById('stok-info').textContent = "Stok tersedia: " + stok + " unit";
-        hitungTotal();
-    }
+function hitungTotal(jumlahInput) {
+    const row = jumlahInput.closest('tr');
+    const harga = parseInt(row.querySelector('.harga-satuan').value || 0);
+    const jumlah = parseInt(jumlahInput.value || 0);
+    row.querySelector('.total-harga').value = harga * jumlah;
+}
 
-    function hitungTotal() {
-        const harga = parseInt(document.getElementById('harga_satuan').value || 0);
-        const jumlah = parseInt(document.getElementById('jumlah').value || 0);
-        const total = harga * jumlah;
-        document.getElementById('total_harga').value = total;
+function tambahBaris() {
+    const tableBody = document.getElementById('produkBody');
+    const newRow = tableBody.rows[0].cloneNode(true);
+    newRow.querySelectorAll('input').forEach(input => input.value = '');
+    newRow.querySelector('select').selectedIndex = 0;
+    tableBody.appendChild(newRow);
+}
+
+function hapusBaris(button) {
+    const tableBody = document.getElementById('produkBody');
+    if (tableBody.rows.length > 1) {
+        button.closest('tr').remove();
+    } else {
+        alert('Minimal satu produk harus diisi.');
     }
+}
 </script>
 @endsection

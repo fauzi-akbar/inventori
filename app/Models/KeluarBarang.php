@@ -10,7 +10,7 @@ class KeluarBarang extends Model
     use HasFactory;
 
     protected $table = "keluar_barangs";
-    protected $fillable = ['nomor_resi', 'produk_id', 'jumlah', 'keterangan', 'status', 'user_id', 'alamat', 'no_telp', 'harga_jual', 'total_harga', 'created_at', 'updated_at'];
+    protected $fillable = ['nomor_resi', 'produk_id', 'jumlah', 'keterangan', 'status', 'user_id', 'alamat', 'no_telp', 'harga_jual', 'total_harga', 'created_at', 'updated_at',];
     public $timestamps = true; 
      
     protected $guarded = ['id'];

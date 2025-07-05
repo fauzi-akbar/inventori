@@ -95,6 +95,15 @@
                             <div class="invalid-feedback alert-danger">{{ $message }}</div>
                         @enderror
                     </div>
+                    <!-- Alamat -->
+                    <div class="form-group">
+                        <label>Alamat</label>
+                        <input type="text" name="alamat" value="{{ old('alamat', $edit->alamat) }}" 
+                               class="form-control @error('alamat') is-invalid @enderror" placeholder="Masukkan Alamat">
+                        @error('alamat')
+                            <div class="invalid-feedback alert-danger">{{ $message }}</div>
+                        @enderror
+                    </div>
                 </div>
             </div>
 

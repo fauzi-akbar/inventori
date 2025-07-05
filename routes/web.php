@@ -20,6 +20,8 @@ use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\BarangMasukController;
 use App\Http\Controllers\DetailProdukController;
 use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\PengajuanBarangMasukController;
+use App\Http\Controllers\POController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -111,3 +113,13 @@ Route::post('/logout', [CustomerController::class, 'logout'])->name('logout');
 Route::resource('customer', CustomerController::class);
 Route::get('/barang-masuk/{id}/detail', [BarangMasukController::class, 'show'])->name('barang-masuk.detail');
 Route::get('/keluar-barang/{id}', [KeluarBarangController::class, 'show'])->name('backend.v_keluar_barang.show');
+Route::middleware(['auth'])->group(function () {
+    Route::get('/pengajuan', [PengajuanBarangMasukController::class, 'index'])->name('pengajuan.index');
+    Route::post('/pengajuan/store', [PengajuanBarangMasukController::class, 'store'])->name('pengajuan.store');
+    Route::post('/pengajuan/konfirmasi/{id}', [PengajuanBarangMasukController::class, 'konfirmasi'])->name('pengajuan.konfirmasi');
+    Route::delete('/pengajuan/{id}', [PengajuanBarangMasukController::class, 'destroy'])->name('pengajuan.destroy');
+});
+Route::get('/po', [POController::class, 'index'])->name('po.index');
+Route::post('/purchase-order/store', [POController::class, 'store'])->name('po.store');
+Route::get('/po/create', [POController::class, 'create'])->name('po.create');
+Route::get('/po/{kode}', [POController::class, 'show'])->name('po.show');
