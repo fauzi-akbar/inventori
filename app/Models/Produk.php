@@ -21,6 +21,7 @@ class Produk extends Model
         'stok',
         'berat',
         'foto',
+        'harga_jual'
         
     ];
     public $timestamps = true; 

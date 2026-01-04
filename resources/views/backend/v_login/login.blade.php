@@ -10,14 +10,14 @@
     <meta name="description" content="Project Inventory Stok Barang Mata Kuliah Web Programming UBSI">
     <meta name="robots" content="noindex,nofollow" />
     <title>Inventory CV Global</title>
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('backend/image/logo GST52_page-0001.jpg') }}" />
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('backend/image/telkomsatelitindonesia_logo.jpeg') }}" />
     <link href="{{ asset('backend/matrix-admin/dist/css/style.min.css') }}" rel="stylesheet">
 </head>
 
 <body>
     <style>
         .auth-wrapper {
-            background-image: url('{{ asset('backend/image/inventory-background.jpg') }}');
+            background-image: url('{{ asset('backend/image/beranda2.jpg') }}');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -40,7 +40,7 @@
                 <!-- Login Form -->
                 <div id="loginform">
                     <div class="text-center mb-4">
-                        <img src="{{ asset('backend/image/logo upi hitam-01.png') }}" alt="logo" width="200px" class="mb-3"/>
+                        <img src="{{ asset('backend/image/logo2.png') }}" alt="logo" width="200px" class="mb-3"/>
                         <h3 class="text-primary">Selamat Datang Kembali</h3>
                     </div>
 
@@ -85,11 +85,11 @@
                         </div>
                     </form>
                 </div>
-                <div class="text-center my-3">
+                <!--div class="text-center my-3">
                     <a href="{{ route('login.google') }}" class="btn btn-danger w-100">
                         <i class="fab fa-google me-2"></i> Masuk dengan Google
                     </a>
-                </div>
+                </div-->
 
                 <!-- Recover Form -->
                 <div id="recoverform" style="display: none;">

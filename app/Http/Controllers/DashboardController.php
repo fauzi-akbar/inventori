@@ -33,25 +33,25 @@ class DashboardController extends Controller
         $stokTersedia = Produk::sum('stok');
 
         // Barang dengan stok rendah
-        $lowStock = Produk::where('stok', '<', 10)->get();
+        // $lowStock = Produk::where('stok', '<', 10)->get();
 
         // Data untuk Chart.js
         $stokData = [
-            'labels' => ['Total Masuk', 'Total Keluar', 'Stok Tersedia', 'Low Stock'],
+            'labels' => ['Total Masuk', 'Total Keluar', 'Stok Tersedia'], //'Low Stock'//
             'values' => [
                 $totalBarangMasuk,
                 $totalBarangKeluar,
                 $stokTersedia,
-                $lowStock->count()
+                //$lowStock->count()
             ],
-            'lowStockDetails' => $lowStock
+            //'lowStockDetails' => $lowStock
         ];
 
         return view('backend.dashboard.index', compact(
             'totalBarangMasuk',
             'totalBarangKeluar',
             'stokTersedia',
-            'lowStock',
+            //'lowStock',
             'stokData',
             'bulan',
             'tahun'

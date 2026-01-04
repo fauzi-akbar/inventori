@@ -4,7 +4,7 @@
 <div class="row">
     <div class="col-12">
 
-        @if(auth()->user()->role == 3)
+        @if(auth()->user()->role == 3 || auth()->user()->role == 0)
         <a href="{{ route('barang-masuk.create') }}" class="btn btn-primary shadow-sm mb-3">
             <i class="fas fa-plus"></i> Tambah Barang Masuk
         </a>

@@ -18,7 +18,7 @@
 <table> 
     <tr> 
         <td align="center"> 
-            <img src="{{ asset('backend/image/logo upi hitam-01.png') }}" width="50%"> 
+            <img src="{{ asset('backend/image/logo2.png') }}" width="50%"> 
         </td> 
     </tr>
     <tr> 
@@ -50,8 +50,10 @@
                 Super Admin 
                 @elseif($row->role == 0) 
                 Admin
+                @elseif($row->role == 3) 
+                Pemasok
                 @elseif($row->role == 2) 
-                Customer
+                Unit Peminta
                 @endif 
             </td> 
             <td> 

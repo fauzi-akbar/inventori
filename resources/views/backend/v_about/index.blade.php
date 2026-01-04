@@ -9,20 +9,20 @@
     <meta name="author" content="Lutfi Amarullah">
     <meta name="description" content="Project Inventory Stok Barang Mata Kuliah Web Programming UBSI">
     <meta name="robots" content="noindex,nofollow">
-    <title>Halaman Tentang GST52 - Inventory CV Global</title>
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('backend/image/logo GST52_page-0001.jpg') }}">
+    <title>Halaman Tentang Telkomsat</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('backend/image/telkomsatelitindonesia_logo.jpeg') }}">
     <link href="{{ asset('backend/matrix-admin/dist/css/style.min.css') }}" rel="stylesheet">
     <style>
         .menu-bar {
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: rgb(255, 255, 255); /* Warna latar belakang Putih */
-            padding: 10px 20px; /* Menambahkan sedikit padding kiri-kanan */
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Menambahkan bayangan untuk memberikan efek kedalaman */
-            position: sticky; /* Agar tetap terlihat saat scroll */
+            background-color: #FFFFFF; /* Putih */
+            padding: 10px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
             top: 0;
-            z-index: 1000; /* Agar menu bar tetap di atas konten lainnya */
+            z-index: 1000;
         }
 
         .menu-bar ul {
@@ -38,18 +38,18 @@
 
         .menu-bar ul li a {
             text-decoration: none;
-            color: #fff; /* Warna teks putih */
+            color: #FFFFFF; /* Teks putih */
             font-size: 16px;
             font-weight: bold;
-            padding: 12px 20px; /* Menambahkan padding agar terlihat lebih seperti kotak */
-            background-color: rgb(99, 149, 237); /* Menambahkan latar belakang biru */
-            border-radius: 5px; /* Membuat sudut melengkung */
-            transition: all 0.3s ease; /* Transisi untuk efek hover */
+            padding: 12px 20px;
+            background-color: #D50000; /* Merah Telkomsat */
+            border-radius: 5px;
+            transition: all 0.3s ease;
         }
 
         .menu-bar ul li a:hover {
-            color: #fff; /* Warna teks tetap putih */
-            background-color:rgb(55, 0, 255); /* Warna latar belakang biru gelap pada hover */
+            color: #FFFFFF;
+            background-color: #9A0000; /* Merah gelap Telkomsat */
         }
 
         section {
@@ -57,8 +57,8 @@
         }
 
         footer {
-            background-color: #2f3e46;
-            color: #fff;
+            background-color: #2F2F2F; /* Abu-abu gelap */
+            color: #FFFFFF;
             padding: 10px 0;
             text-align: center;
             font-size: 15px;
@@ -68,37 +68,39 @@
             display: flex;
             justify-content: flex-end;
             padding: 10px 20px;
+            background-color: #EEEEEE; /* Abu-abu terang */
         }
 
         .auth-links a {
             margin-left: 10px;
             text-decoration: none;
-            color: #007bff;
+            color: #D50000; /* Merah Telkomsat */
             font-weight: bold;
         }
 
         .auth-links a:hover {
-            color: #0056b3;
+            color: #9A0000; /* Merah gelap Telkomsat */
         }
 
         .content-section {
             display: flex;
             align-items: center;
-            gap: 20px; /* Jarak antara gambar dan teks */
+            gap: 20px;
             margin: 20px 0;
         }
 
         .content-section img {
-            max-width: 40%; /* Ukuran maksimal gambar */
+            max-width: 40%;
             height: auto;
-            border-radius: 8px; /* Memberikan sudut melengkung */
-            margin-left: 20px; /* Jarak dari kiri */
+            border-radius: 8px;
+            margin-left: 20px;
         }
 
         .content-section .text {
-            flex: 1; /* Memastikan teks menempati sisa ruang */
+            flex: 1;
             text-align: justify;
         }
+
         .floating-icons {
             position: fixed;
             bottom: 20px;
@@ -114,7 +116,7 @@
             align-items: center;
             width: 50px;
             height: 50px;
-            background-color: #007bff;
+            background-color: #D50000; /* Merah */
             color: #fff;
             border-radius: 50%;
             text-decoration: none;
@@ -125,7 +127,7 @@
         .floating-icons a:hover {
             transform: scale(1.1);
             box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
-            background-color: #1abc9c;
+            background-color: #9A0000; /* Merah gelap */
         }
     </style>
 </head>
@@ -141,10 +143,9 @@
     <div class="menu-bar">
         <ul>
             <li><a href="{{ route('backend.HalamanDepan.index') }}">BERANDA</a></li>
-            <li><a href="{{ route('backend.HalamanTentang.index') }}">TENTANG GST52</a></li>
+            <li><a href="{{ route('backend.HalamanTentang.index') }}">TENTANG TELKOMSAT</a></li>
             <li><a href="{{ route('backend.HalamanLokasi.index') }}">LOKASI PERUSAHAAN</a></li>
             <li><a href="{{ route('backend.HalamanTutorial.index') }}">TUTORIAL PENGGUNAAN</a></li>
-            <li><a href="{{ route('backend.DetailProduk.index') }}">DETAIL PRODUK</a></li>
             <li><a href="{{ route('help.index') }}">BANTUAN</a></li>
         </ul>
     </div>
@@ -153,47 +154,42 @@
     <section id="BERANDA">
         
         <div class="content-section">
-            <img src="{{ asset('backend/image/inventory-background1.jpg') }}" alt="Background Image">
+            <img src="{{ asset('backend/image/beranda2.jpg') }}" alt="Background Image">
             <div class="text">
-                <h2>Tentang Global Star Teknindo</h2>
+                <h2>Tentang PT Telkom Satelit Indonesia</h2>
                 <hr>
                 <p>
-                    Global Star Teknindo adalah perusahaan pemegang lisensi brand "GST52" yang bergerak dalam pemasaran
-                    produk chemical. Produk yang ditawarkan oleh GST52 meliputi pengharum ruangan, bahan-bahan kimia
-                    pembersih otomotif dan industri, yang kini sudah menjadi kebutuhan masyarakat luas.
+                PT Telkom Satelit Indonesia (Telkomsat) adalah perusahaan penyedia layanan satelit yang berstandar internasional
+                dengan lingkup portofolio bisnis yang komprehensif dan inovatif dari hulu hingga ke hilir.
+                Sebagai entitas anak perusahaan dari PT Telkom Indonesia, Telkomsat telah memiliki reputasi yang baik sebagai perusahaan telekomunikasi satelit
+                yang senantiasa mengedepankan manajemen perusahaan yang profesional serta independen agar mampu memberikan pelayanan terbaik bagi pelanggan, 
+                mitra kerja serta stakeholder lainnya.
                 </p>
                 <p>
-                    Pada tahun 2003, Global Star Teknindo mulai didirikan. Dengan perkembangan bisnis dan permintaan
-                    yang terus meningkat, perusahaan berkembang menjadi PKP. Seiring dengan meningkatnya permintaan
-                    aerosol, perusahaan terus melakukan inovasi untuk bersaing di pasar global.
+                Hingga kini, Telkomsat telah memiliki berbagai solusi untuk penyediaan kebutuhan telekomunikasi bagi masyarakat dan perusahaan 
+                di wilayah Indonesia dengan jangkauan satelit yang luas yang mampu menjangkau wilayah Indonesia hingga Asia.
+                Telkomsat telah memiliki anak perusahaan yang bernama TS Global Network Sdn Bhd (TSGN), perusahaan telekomunikasi berbasis satelit yang berlokasi di Selangor, Malaysia. Kepemilikan atas TSGN, merupakan langkah Telkomsat untuk menjadi pemain utama dalam bisnis satelit di Asia.
                 </p>
-                <h3>Visi dan Misi GST52</h3>
-                <p><strong>Visi:</strong> Menjadi perusahaan besar yang menjaga kepuasan pelanggan dengan produk lengkap dan
-                berkualitas, pengiriman cepat, serta harga yang kompetitif.</p>
-                <p><strong>Misi:</strong> Memastikan GST52 beroperasi sesuai standar operasional prosedur yang ditetapkan oleh
-                pemerintah dan menjaga kualitas produk secara konsisten.</p>
+                <h3>Tujuan</h3>
+                <p>Menciptakan dunia yang lebih terhubung, terinformasi, dan tangguh dengan menyediakan layanan komunikasi handal dan inovatif yang memberdayakan individu dan organisasi untuk mencapai tujuan mereka.</p>
+                <h3>Visi dan Misi Telkomsat</h3>
+                <p><strong>Visi: </strong>Menjadi Penyedia Layanan Satelit Terkemuka di Kawasan Asia Pasifik.</p>
+                <p><strong>Misi: </strong>Meningkatkan kapasitas infrastruktur menggunakan solusi yang tepat biaya dan berbasis digital untuk meningkatkan nilai pelanggan yang didorong oleh keahlian sistem satelit berbakat terbaik menuju organisasi yang unggul.</p>
                 <p>
-                Informasi terkait produk dan harga, silakan hubungi tim kami:
-                <ul>
-                    <li>0813-4561-3311</li>
-                    <li>0896-9381-1564</li>
-                    <li>0856-0949-4243</li>
-                    <li>0896-1439-1630</li>
-                </ul>
                 </p>
             </div>
         </div>
     </section>
     <!-- Floating Icons -->
     <div class="floating-icons">
-        <a href="https://www.instagram.com/gst52_official/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://www.youtube.com/channel/UC5f8RVoGvqNCjGCIu1_WxAQ?view_as=subscriber" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
-        <a href="https://www.facebook.com/people/gst52_autocare/100064227334229/" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.instagram.com/telkomsat?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com/@officialtelkomsat?si=mfFNPCtzBf3Y6r9g" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://web.facebook.com/pttelkomsatelitindonesia/?locale=id_ID&_rdc=1&_rdr#" target="_blank"><i class="fab fa-facebook"></i></a>
     </div>
 
     <!-- Footer -->
     <footer>
-        2024 © CV Global Star Teknindo Inventory, All Rights Reserved.
+        2025 © PT Telkom Satelit Indonesia, All Rights Reserved.
     </footer>
 
     <!-- Scripts -->

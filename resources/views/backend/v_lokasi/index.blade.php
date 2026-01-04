@@ -9,21 +9,23 @@
     <meta name="author" content="Lutfi Amarullah">
     <meta name="description" content="Project Inventory Stok Barang Mata Kuliah Web Programming UBSI">
     <meta name="robots" content="noindex,nofollow">
-    <title>Halaman Lokasi - Inventory CV Global</title>
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('backend/image/logo GST52_page-0001.jpg') }}">
+    <title>Halaman Lokasi Telkomsat</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('backend/image/telkomsatelitindonesia_logo.jpeg') }}">
     <link href="{{ asset('backend/matrix-admin/dist/css/style.min.css') }}" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
     <style>
+        /* ---------------- MENU BAR ---------------- */
         .menu-bar {
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: rgb(255, 255, 255); /* Warna latar belakang Putih */
-            padding: 10px 20px; /* Menambahkan sedikit padding kiri-kanan */
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Menambahkan bayangan untuk memberikan efek kedalaman */
-            position: sticky; /* Agar tetap terlihat saat scroll */
+            background-color: #FFFFFF;
+            padding: 10px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
             top: 0;
-            z-index: 1000; /* Agar menu bar tetap di atas konten lainnya */
+            z-index: 1000;
         }
 
         .menu-bar ul {
@@ -39,47 +41,42 @@
 
         .menu-bar ul li a {
             text-decoration: none;
-            color: #fff; /* Warna teks putih */
+            color: #FFFFFF;
             font-size: 16px;
             font-weight: bold;
-            padding: 12px 20px; /* Menambahkan padding agar terlihat lebih seperti kotak */
-            background-color: rgb(99, 149, 237); /* Menambahkan latar belakang biru */
-            border-radius: 5px; /* Membuat sudut melengkung */
-            transition: all 0.3s ease; /* Transisi untuk efek hover */
+            padding: 12px 20px;
+            background-color: #D50000; /* Merah Telkomsat */
+            border-radius: 5px;
+            transition: all 0.3s ease;
         }
 
         .menu-bar ul li a:hover {
-            color: #fff; /* Warna teks tetap putih */
-            background-color:rgb(55, 0, 255); /* Warna latar belakang biru gelap pada hover */
+            color: #FFFFFF;
+            background-color: #9A0000; /* Merah gelap */
         }
 
-        section {
-            padding: 20px;
-        }
-
-        footer {
-            background-color: #2f3e46;
-            color: #fff;
-            padding: 20px 0;
-            text-align: center;
-            font-size: 15px;
-        }
-
+        /* ---------------- HEADER AUTH LINK ---------------- */
         .auth-links {
             display: flex;
             justify-content: flex-end;
             padding: 10px 20px;
+            background-color: #EEEEEE;
         }
 
         .auth-links a {
             margin-left: 10px;
             text-decoration: none;
-            color: #007bff;
+            color: #D50000;
             font-weight: bold;
         }
 
         .auth-links a:hover {
-            color: #0056b3;
+            color: #9A0000;
+        }
+
+        /* ---------------- CONTENT SECTION ---------------- */
+        section {
+            padding: 20px;
         }
 
         .content-section {
@@ -89,11 +86,10 @@
             margin: 20px 0;
         }
 
-        .content-section img {
-            max-width: 40%;
-            height: auto;
+        .content-section img,
+        iframe {
+            max-width: 45%;
             border-radius: 8px;
-            margin-left: 20px;
         }
 
         .content-section .text {
@@ -101,6 +97,7 @@
             text-align: justify;
         }
 
+        /* ---------------- FLOATING ICONS ---------------- */
         .floating-icons {
             position: fixed;
             bottom: 20px;
@@ -116,7 +113,7 @@
             align-items: center;
             width: 50px;
             height: 50px;
-            background-color: #007bff;
+            background-color: #D50000;
             color: #fff;
             border-radius: 50%;
             text-decoration: none;
@@ -127,26 +124,34 @@
         .floating-icons a:hover {
             transform: scale(1.1);
             box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
-            background-color: #1abc9c;
+            background-color: #9A0000;
+        }
+
+        /* ---------------- FOOTER ---------------- */
+        footer {
+            background-color: #2F2F2F;
+            color: #FFFFFF;
+            padding: 20px 0;
+            text-align: center;
         }
     </style>
 </head>
 
 <body>
+
     <!-- Header -->
     <div class="auth-links">
-        <a href="{{ route('backend.register') }}" class="btn btn-link">Registrasi</a>
-        <a href="{{ route('backend.login') }}" class="btn btn-link">Sudah Memiliki Akun? Masuk</a>
+        <a href="{{ route('backend.register') }}">Registrasi</a>
+        <a href="{{ route('backend.login') }}">Sudah Memiliki Akun? Masuk</a>
     </div>
 
     <!-- Menu Bar -->
     <div class="menu-bar">
         <ul>
             <li><a href="{{ route('backend.HalamanDepan.index') }}">BERANDA</a></li>
-            <li><a href="{{ route('backend.HalamanTentang.index') }}">TENTANG GST52</a></li>
+            <li><a href="{{ route('backend.HalamanTentang.index') }}">TENTANG TELKOMSAT</a></li>
             <li><a href="{{ route('backend.HalamanLokasi.index') }}">LOKASI PERUSAHAAN</a></li>
             <li><a href="{{ route('backend.HalamanTutorial.index') }}">TUTORIAL PENGGUNAAN</a></li>
-            <li><a href="{{ route('backend.DetailProduk.index') }}">DETAIL PRODUK</a></li>
             <li><a href="{{ route('help.index') }}">BANTUAN</a></li>
         </ul>
     </div>
@@ -154,38 +159,47 @@
     <!-- Content Section -->
     <section id="BERANDA">
         <div class="content-section">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63425.31491419842!2d106.76010476258035!3d-6.511281725120837!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c3df81765015%3A0xdf98558de8c10943!2sCV.%20Global%20Star%20Teknindo!5e0!3m2!1sid!2sid!4v1734769997646!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.5778876268805!2d106.93398687499234!3d-6.448202793543175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6995681a2df8a1%3A0x451bb154dde536fb!2sSatellite%20Master%20Control%20Station%20Telkom%20Indonesia!5e0!3m2!1sen!2sid!4v1765169886121!5m2!1sen!2sid"
+                width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+
             <div class="text">
-                <h2>Lokasi Global Star Teknindo</h2>
+                <h2>Lokasi PT Telkom Satelit Indonesia</h2>
                 <hr>
+
                 <p>
-                    Jl. Raya Pemda Kaum Pandak Gg. Udin RT 03/10 No 52 Karadenan, Cibinong, Bogor, Jawa Barat <br>
-                    Email: <a href="mailto:globalstarteknindo@yahoo.com">globalstarteknindo@yahoo.com</a> <br>
-                    Phone: +62 021 87927552, 021 29077702
+                    Jl. Raya Narogong No.KM 26, RW.5, Kembang Kuning, Kec. Klapanunggal, Kabupaten Bogor, Jawa Barat 16710
                 </p>
+
                 <ul>
-                    <strong>Fast response:</strong>
-                    <li>0813-4561-3311</li>
-                    <li>0896-9381-1564</li>
-                    <li>0856-0949-4243</li>
-                    <li>0896-1439-1630</li>
+                    <strong>Email</strong>
+                    <li><strong>Informasi Produk:</strong> sales@telkomsat.co.id</li><br>
+                    <li><strong>Layanan Pelanggan:</strong> carecenter@telkomsat.co.id</li><br>
+                    <li><strong>Informasi Umum:</strong> general@telkomsat.co.id</li><br>
                 </ul>
-                <h5>Fax: +62 021 87927552</h5>
+
+                <ul>
+                    <strong>Hubungi Kami:</strong>
+                    <li>+62 811-1500-829 (SSCC) Whatsapp</li>
+                    <li>+62 811-1500-830 (TCC) Whatsapp</li>
+                    <li>+62 811-1500-831 (CS 1) Call Only</li>
+                    <li>+62 811-1500-832 (CS 2) Call Only</li>
+                </ul>
             </div>
         </div>
     </section>
 
     <!-- Floating Icons -->
     <div class="floating-icons">
-        <a href="https://www.instagram.com/gst52_official/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://www.youtube.com/channel/UC5f8RVoGvqNCjGCIu1_WxAQ?view_as=subscriber" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
-        <a href="https://www.facebook.com/people/gst52_autocare/100064227334229/" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.instagram.com/telkomsat?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com/@officialtelkomsat?si=mfFNPCtzBf3Y6r9g" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://web.facebook.com/pttelkomsatelitindonesia/?locale=id_ID&_rdc=1&_rdr#" target="_blank"><i class="fab fa-facebook"></i></a>
     </div>
 
     <!-- Footer -->
     <footer>
-        2024 © CV Global Star Teknindo Inventory, All Rights Reserved.
+        2025 © PT Telkom Satelit Indonesia, All Rights Reserved.
     </footer>
+
 </body>
 
 </html>

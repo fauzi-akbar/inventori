@@ -25,7 +25,7 @@
                             <option value="" {{ old('role') == '' ? 'selected' : '' }}>-Pilih Hak Akses-</option>
                             <option value="1" {{ old('role') == '1' ? 'selected' : '' }}>Super Admin</option>
                             <option value="0" {{ old('role') == '0' ? 'selected' : '' }}>Admin</option>
-                            <option value="2" {{ old('role') == '2' ? 'selected' : '' }}>Customer</option>
+                            <option value="2" {{ old('role') == '2' ? 'selected' : '' }}>Unit Peminta</option>
                             <option value="3" {{ old('role') == '3' ? 'selected' : '' }}>Pemasok</option>
                         </select>
                         @error('role')
@@ -53,6 +53,13 @@
                         <label>HP</label>
                         <input type="text" name="hp" value="{{ old('hp') }}" class="form-control @error('hp') is-invalid @enderror" placeholder="Masukkan Nomor HP" onkeypress="return hanyaAngka(event)">
                         @error('hp')
+                            <div class="invalid-feedback alert-danger">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="form-group">
+                        <label>Alamat</label>
+                        <input type="text" name="alamat" value="{{ old('alamat') }}" class="form-control @error('alamat') is-invalid @enderror" placeholder="Masukkan alamat">
+                        @error('alamat')
                             <div class="invalid-feedback alert-danger">{{ $message }}</div>
                         @enderror
                     </div>

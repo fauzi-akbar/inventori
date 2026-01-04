@@ -32,9 +32,9 @@
 <table width="100%" style="text-align: center;">
     <tr>
         <td>
-            <img src="{{ asset('backend/image/logo upi hitam-01.png') }}" alt="Logo" width="50%">
+            <img src="{{ asset('backend/image/logo2.png') }}" alt="Logo" width="50%">
         </td>
-    </tr>
+    </tr> 
     <tr>
         <td>
             <h2 style="margin: 0;">{{ $judul }}</h2>

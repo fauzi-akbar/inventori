@@ -6,20 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Lutfi Amarullah">
     <meta name="description" content="Tutorial Penggunaan Sistem Inventory Barang">
-    <title>Tutorial Inventory Barang - CV Global</title>
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('backend/image/logo GST52_page-0001.jpg') }}">
+    <title>Tutorial Inventory Barang - Telkomsat</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('backend/image/telkomsatelitindonesia_logo.jpeg') }}">
     <link href="{{ asset('backend/matrix-admin/dist/css/style.min.css') }}" rel="stylesheet">
     <style>
+        /* ===================== */
+        /*     TELKOMSAT THEME   */
+        /* ===================== */
+
         .menu-bar {
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: rgb(255, 255, 255); /* Warna latar belakang Putih */
-            padding: 10px 20px; /* Menambahkan sedikit padding kiri-kanan */
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Menambahkan bayangan untuk memberikan efek kedalaman */
-            position: sticky; /* Agar tetap terlihat saat scroll */
+            background-color: #ffffff; /* Putih */
+            padding: 10px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
             top: 0;
-            z-index: 1000; /* Agar menu bar tetap di atas konten lainnya */
+            z-index: 1000;
         }
 
         .menu-bar ul {
@@ -35,50 +39,122 @@
 
         .menu-bar ul li a {
             text-decoration: none;
-            color: #fff; /* Warna teks putih */
+            color: #ffffff; /* Teks putih */
             font-size: 16px;
             font-weight: bold;
-            padding: 12px 20px; /* Menambahkan padding agar terlihat lebih seperti kotak */
-            background-color: rgb(99, 149, 237); /* Menambahkan latar belakang biru */
-            border-radius: 5px; /* Membuat sudut melengkung */
-            transition: all 0.3s ease; /* Transisi untuk efek hover */
+            padding: 12px 20px;
+            background-color: #e60000; /* Merah Telkomsat */
+            border-radius: 5px;
+            transition: all 0.3s ease;
         }
 
         .menu-bar ul li a:hover {
-            color: #fff; /* Warna teks tetap putih */
-            background-color:rgb(55, 0, 255); /* Warna latar belakang biru gelap pada hover */
-        }
-        section {
-            padding: 20px;
-            text-align: left;
+            background-color: #b30000; /* Merah lebih gelap */
         }
 
-        footer {
-            background-color: #2f3e46;
+        /* Header */
+        header {
+            background: #e60000; /* Merah Telkomsat */
             color: #fff;
-            padding: 10px 0;
+            padding: 20px;
             text-align: center;
-            font-size: 15px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
         }
-
-        /* Posisi auth-links di sebelah kanan */
+        /* ---------------- HEADER AUTH LINK ---------------- */
         .auth-links {
             display: flex;
             justify-content: flex-end;
             padding: 10px 20px;
+            background-color: #EEEEEE;
         }
 
         .auth-links a {
             margin-left: 10px;
             text-decoration: none;
-            color: #007bff;
+            color: #D50000;
             font-weight: bold;
         }
 
         .auth-links a:hover {
-            color: #0056b3;
+            color: #9A0000;
         }
-    
+        iframe {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Container */
+        .container {
+            max-width: 960px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .container h1,
+        .tutorial-section h2 {
+            text-align: center;
+            color: #e60000; /* Merah Telkomsat */
+        }
+
+        /* Body */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0; /* Abu sangat terang */
+        }
+
+        /* Links */
+        a {
+            color: #e60000; /* Merah */
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #b30000; /* Merah lebih gelap */
+}
+
+        /* Auth Links */
+        .auth-links a {
+            color: #e60000; 
+            font-weight: bold;
+        }
+
+        .auth-links a:hover {
+            color: #b30000;
+        }
+
+        /* Floating Icons */
+        .floating-icons a {
+            width: 50px;
+            height: 50px;
+            background-color: #e60000; /* Merah */
+            color: #fff;
+            border-radius: 50%;
+            text-decoration: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .floating-icons a:hover {
+            transform: scale(1.1);
+            background-color: #b30000; /* Merah gelap */
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333333; /* Abu gelap */
+            color: #ffffff;
+            padding: 10px 0;
+            text-align: center;
+            font-size: 15px;
+            }
         .floating-icons {
             position: fixed;
             bottom: 20px;
@@ -94,7 +170,7 @@
             align-items: center;
             width: 50px;
             height: 50px;
-            background-color: #007bff;
+            background-color: #D50000; /* Merah */
             color: #fff;
             border-radius: 50%;
             text-decoration: none;
@@ -105,59 +181,8 @@
         .floating-icons a:hover {
             transform: scale(1.1);
             box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
-            background-color: #1abc9c;
-        }
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            background-color: #f4f4f9;
-        }
-
-        header {
-            background: rgb(52, 111, 212);
-            color: #fff;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-        }
-
-        .container {
-            max-width: 960px;
-            margin: 20px auto;
-            padding: 20px;
-            background: #fff;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            text-align: left;
+            background-color: #9A0000; /* Merah gelap */
         }    
-
-
-        .container h1 {
-            text-align: center;
-            color: rgb(52, 111, 212);
-        }
-
-        .tutorial-section {
-            margin: 20px 0;
-        }
-
-        .tutorial-section h2 {
-            margin-bottom: 10px;
-            color: rgb(52, 111, 212);
-        }
-
-        iframe {
-            display: block;
-            margin: 0 auto;
-            border-radius: 8px;
-            border: none;
-        }
-        a {
-            color: #1abc9c;
-            text-decoration: none;
-        }
 
     </style>
 </head>
@@ -173,10 +198,9 @@
     <div class="menu-bar">
         <ul>
             <li><a href="{{ route('backend.HalamanDepan.index') }}">BERANDA</a></li>
-            <li><a href="{{ route('backend.HalamanTentang.index') }}">TENTANG GST52</a></li>
+            <li><a href="{{ route('backend.HalamanTentang.index') }}">TENTANG TELKOMSAT</a></li>
             <li><a href="{{ route('backend.HalamanLokasi.index') }}">LOKASI PERUSAHAAN</a></li>
             <li><a href="{{ route('backend.HalamanTutorial.index') }}">TUTORIAL PENGGUNAAN</a></li>
-            <li><a href="{{ route('backend.DetailProduk.index') }}">DETAIL PRODUK</a></li>
             <li><a href="{{ route('help.index') }}">BANTUAN</a></li>
         </ul>
     </div>
@@ -210,7 +234,7 @@
             title="Tutorial Sistem Inventory Barang" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
             </iframe>
         </section>
-
+        <br>
         <section class="tutorial-section">
             <h2>Tahapan Penggunaan</h2>
             <p>Berikut adalah langkah-langkah penggunaan sistem:</p>
@@ -228,14 +252,14 @@
 
     <!-- Floating Icons -->
     <div class="floating-icons">
-        <a href="https://www.instagram.com/gst52_official/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-        <a href="https://www.youtube.com/channel/UC5f8RVoGvqNCjGCIu1_WxAQ?view_as=subscriber" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
-        <a href="https://www.facebook.com/people/gst52_autocare/100064227334229/" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.instagram.com/telkomsat?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com/@officialtelkomsat?si=mfFNPCtzBf3Y6r9g" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://web.facebook.com/pttelkomsatelitindonesia/?locale=id_ID&_rdc=1&_rdr#" target="_blank"><i class="fab fa-facebook"></i></a>
     </div>
 
     <!-- Footer -->
     <footer>
-        2024 © CV Global Star Teknindo Inventory, All Rights Reserved.
+        2025 © PT Telkom Satelit Indonesia, All Rights Reserved.
     </footer>
     <!-- Scripts -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">

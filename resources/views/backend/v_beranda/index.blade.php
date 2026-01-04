@@ -9,7 +9,7 @@
             <div class="card-body">
                 @php
                     $role = Auth::user()->role;
-                    $roleName = $role == 1 ? 'Super Admin' : ($role == 0 ? 'Admin' : ($role == 3 ? 'Pemasok' : 'Customer'));
+                    $roleName = $role == 1 ? 'Super Admin' : ($role == 0 ? 'Admin' : ($role == 3 ? 'Pemasok' : 'Unit Peminta'));
                     $roleColor = $role == 1 ? '#28a745' : ($role == 0 ? '#007bff' : ($role == 3 ? '#001f3f' : '#dc3545'));
                 @endphp
 

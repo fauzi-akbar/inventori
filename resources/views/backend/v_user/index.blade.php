@@ -48,7 +48,7 @@
                                         @elseif($row->role == 0)
                                             <span class="badge bg-cyan text-white">Admin</span>
                                         @elseif($row->role == 2)
-                                            <span class="badge bg-danger text-white">Customer</span>    
+                                            <span class="badge bg-danger text-white">Unit Peminta</span>    
                                         @else($row->role == 3)
                                             <span class="badge bg-info text-white">Pemasok</span>    
                                         @endif
@@ -81,7 +81,7 @@
                                                     <i class="fas fa-trash"></i> Hapus
                                                 </button>
                                             </form>
-                                        @elseif(Auth::user()->role == 1 || Auth::user()->role == 2 || Auth::user()->role == 3)  <!-- Super Admin dan Customer -->
+                                        @elseif(Auth::user()->role == 1 || Auth::user()->role == 2 || Auth::user()->role == 3)  <!-- Super Admin dan Unit Peminta -->
                                             <!-- Hanya bisa melihat -->
                                             <span class="text-muted">Hanya melihat</span>
                                         @endif

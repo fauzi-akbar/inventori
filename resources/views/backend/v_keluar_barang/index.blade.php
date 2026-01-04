@@ -5,7 +5,7 @@
     <div class="col-12">
 
         {{-- Tombol Tambah Barang Keluar (Admin dan Customer) --}}
-        @if(Auth::user()->role == 2)
+        @if(Auth::user()->role == 2 || Auth::user()->role == 0)
             <a href="{{ route('keluar-barang.create') }}" class="btn btn-success shadow-sm mb-3">
                 <i class="fas fa-plus"></i> Buat Permohonan Barang Keluar
             </a>

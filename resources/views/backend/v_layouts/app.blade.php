@@ -10,9 +10,9 @@
     <meta name="author" content="Lutfi Amarullah"/>
     <meta name="description" content="Project Inventory Stok Barang Mata Kuliah Web Programming UBSI">
     <meta name="robots" content="noindex,nofollow" />
-    <title>Inventory CV Global</title>
+    <title>Inventory Telkomsat</title>
     <!-- Favicon icon -->
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('backend/image/logo GST52_page-0001.jpg') }}" />
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('backend/image/telkomsatelitindonesia_logo.jpeg') }}" />
     <!-- Custom CSS -->
     <link rel="stylesheet" type="text/css" href="{{asset('backend/matrix-admin/assets/extra-libs/multicheck/multicheck.css')}}">
     <link href="{{asset('backend/matrix-admin/assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.css')}}" rel="stylesheet">
@@ -32,19 +32,19 @@
 <![endif]-->
 <style>
 :root {
-    --primary-color: #4a90e2; /* soft blue */
-    --accent-color: #f5a623;  /* warm orange */
-    --danger-color: #d32f2f;  /* red for alerts only */
+    --primary-color: #c62828;      /* Merah utama */
+    --accent-color: #ff5252;       /* Merah muda / highlight */
+    --neutral-bg: #f4f4f4;         /* Abu-abu sangat terang */
+    --gray-dark: #767676;          /* Abu-abu gelap */
     --primary-white: #ffffff;
-    --neutral-bg: #f5f7fa;
-    --light-border: #e3eafc;
+    --light-border: #e0e0e0;       /* Abu-abu border */
 }
 
 /* Header */
 .topbar, .navbar-header, .navbar {
-    background: linear-gradient(90deg, var(--primary-color), #6fb1fc);
+    background: linear-gradient(90deg, var(--primary-color), #9b1b1b);
     color: var(--primary-white) !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 /* Sidebar */
@@ -65,13 +65,13 @@
     color: var(--primary-white);
 }
 
-/* Main content background */
+/* Background halaman */
 .page-wrapper, .container-fluid {
     background: var(--neutral-bg);
     min-height: 100vh;
 }
 
-/* Card, panel, dan box */
+/* Card & Komponen */
 .card, .panel, .box {
     background: var(--primary-white);
     border-radius: 12px;
@@ -81,7 +81,7 @@
 
 /* Tombol utama */
 .btn-primary, .waves-effect {
-    background: linear-gradient(90deg, var(--primary-color), #5daaf9);
+    background: linear-gradient(90deg, var(--primary-color), #e53935);
     border: none;
     color: var(--primary-white) !important;
     border-radius: 6px;
@@ -91,21 +91,21 @@
 
 .btn-primary:hover, .waves-effect:hover {
     background: var(--accent-color);
-    color: var(--primary-white) !important;
+    color: #fff !important;
 }
 
-/* Breadcrumb, table header, dan elemen aksen */
+/* Breadcrumb, header tabel */
 .breadcrumb, .table thead, .dropdown-menu {
     background: var(--primary-color);
     color: var(--primary-white);
 }
 
-/* Profil user di pojok kanan */
+/* Profil user */
 .pro-pic img {
     border: 2px solid var(--accent-color);
 }
 
-/* Scrollbar custom */
+/* Scrollbar */
 ::-webkit-scrollbar {
     width: 8px;
 }
@@ -114,7 +114,7 @@
     border-radius: 8px;
 }
 
-/* Ikon cart */
+/* Ikon Cart */
 .cart-icon, .cart-box, .mdi-cart, .bi-cart, .fa-cart {
     color: var(--primary-color) !important;
     background: #fff;
@@ -125,12 +125,14 @@
     border: 2px solid var(--primary-color);
     transition: background 0.2s, color 0.2s;
 }
+
 .cart-icon:hover, .cart-box:hover, .mdi-cart:hover, .bi-cart:hover, .fa-cart:hover {
     background: var(--accent-color);
     color: #fff !important;
     border-color: var(--accent-color);
 }
 </style>
+
 
 </head>
 
@@ -163,14 +165,14 @@
                         <b class="logo-icon p-l-10">
                             <!--You can put here icon as well // <i class="wi wi-sunset"></i> //-->
                             <!-- Dark Logo icon -->
-                            <img src="{{ asset('backend/image/logo GST52.png')}}" alt="homepage" class="light-logo" />
+                            <img src="{{ asset('backend/image/telkom1.jpg')}}" alt="homepage" class="light-logo" />
                            
                         </b>
                         <!--End Logo icon -->
                          <!-- Logo text -->
                         <span class="logo-text">
                              <!-- dark Logo text -->
-                             <img src="{{ asset('backend/image/logo upi warna-02.png')}}" alt="homepage" class="light-logo" />
+                             <img src="{{ asset('backend/image/logo2 - copy.png')}}" alt="homepage" class="light-logo" />
                             
                         </span>
                         <!-- Logo icon -->
@@ -312,7 +314,7 @@
        <ul class="navbar-nav float-left mr-auto"></ul>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle text-muted waves-effect waves-dark pro-pic" href="" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            @if(Auth::user()->foto)
+                            @if(Auth::check())
                             <img src="{{ asset('storage/img-user/' . (optional(Auth::user())->foto ?? 'img-default.jpg')) }}" alt="user" class="rounded-circle" width="31">
                             @else
                                 <img src="{{ asset('storage/img-user/img-default.jpg')}}" alt="user" class="rounded-circle" width="31"></a>
@@ -347,7 +349,7 @@
                         <li class="sidebar-item"> <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('backend.beranda') }}" aria-expanded="false"><i class="mdi mdi-view-dashboard"></i><span class="hide-menu">Beranda</span></a></li>
                         <li class="sidebar-item"> <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('backend.dashboard.index') }}" aria-expanded="false"><i class="mdi mdi-chart-bar"></i><span class="hide-menu">Statistik Stok</span></a></li>
                         <li class="sidebar-item"> <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{route('backend.user.index')}}" aria-expanded="false"><i class="mdi mdi-account"></i><span class="hide-menu">Pengguna</span></a></li>
-                        <li class="sidebar-item"> <a class="sidebar-link waves-effect waves-dark sidebar-link"href="{{ route('backend.customer.index') }}" aria-expanded="false"><i class="mdi mdi-account-multiple"></i><span class="hide-menu">Customer</span></a></li>
+                        <!--li class="sidebar-item"> <a class="sidebar-link waves-effect waves-dark sidebar-link"href="{{ route('backend.customer.index') }}" aria-expanded="false"><i class="mdi mdi-account-multiple"></i><span class="hide-menu">Customer</span></a></li-->
                         <li class="sidebar-item"> <a class="sidebar-link waves-effect waves-dark sidebar-link" href="{{ route('backend.kategori.index') }}" aria-expanded="false"><i class="mdi mdi-apps"></i><span class="hide-menu">Data Kategori </span></a>
                         <li class="sidebar-item"> <a class="sidebar-link has-arrow waves-effect waves-dark" href="javascript:void(0)" aria-expanded="false"><i class="mdi mdi-swap-horizontal"></i><span class="hide-menu">Transaksi Barang</span></a> 
                             <ul aria-expanded="false" class="collapse  first-level"> 
@@ -435,7 +437,7 @@
             <!-- footer -->
             <!-- ============================================================== -->
             <footer class="footer text-center py-3 mt-auto">
-            2024 © CV Global Star Teknindo Inventory, All Rights Reserved. <a href="https://www.instagram.com/lutfiamrlh">Lutfi Amarullah</a>.
+            2025 © PT Telkom Satelit Indonesia Inventory, All Rights Reserved. <a href="https://www.instagram.com/telkomsat?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==">Telkomsat</a>.
             </footer>
             <!-- ============================================================== -->
             <!-- End footer -->

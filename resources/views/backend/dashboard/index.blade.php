@@ -57,7 +57,7 @@
                             <p>{{ $stokTersedia }} item</p>
                         </div>
                     </div>
-                    <div class="col-md-3">
+                    <!--div class="col-md-3">
                         <div class="alert alert-danger">
                             <h4>Stok Rendah</h4>
                             @if(isset($stokData['values'][3]) && $stokData['values'][3] > 0)
@@ -70,7 +70,7 @@
                                 <p class="mb-0">Semua stok mencukupi</p>
                             @endif
                         </div>
-                    </div>
+                    </div-->
                 </div>
 
                 <hr>

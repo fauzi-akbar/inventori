@@ -30,7 +30,7 @@
     }
 </style>
     <!-- Header -->
-    <img src="{{ asset('backend/image/logo upi hitam-01.png') }}" alt="Logo" width="50%">
+    <img src="{{ asset('backend/image/logo2.png') }}" alt="Logo" width="50%">
     <br>
     <table width="100%" style="text-align: center;">    
         <tr>

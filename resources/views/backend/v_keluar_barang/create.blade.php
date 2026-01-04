@@ -14,17 +14,17 @@
                     {{-- User Info --}}
                     <div class="mb-3">
                         <label class="form-label">Nama Pengaju</label>
-                        <input type="text" class="form-control" value="{{ Auth::user()->nama }}" readonly>
+                        <input type="text" class="form-control" value="{{ Auth::user()->nama ?? '' }}" readonly>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">Alamat</label>
-                        <input type="text" name="alamat" class="form-control" value="{{ Auth::user()->alamat }}" readonly>
+                        <input type="text" name="alamat" class="form-control" value="{{ Auth::user()->alamat ?? '' }}" readonly>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">No. Telepon</label>
-                        <input type="text" name="no_telp" class="form-control" value="{{ Auth::user()->hp }}" readonly>
+                        <input type="text" name="no_telp" class="form-control" value="{{ Auth::user()->hp ?? '' }}" readonly>
                     </div>
 
                     <div class="mb-3">
@@ -37,7 +37,7 @@
                         <thead class="table-light">
                             <tr>
                                 <th>Produk</th>
-                                <th>Harga Jual (Rp)</th>
+                                <th>Harga (Rp)</th>
                                 <th>Jumlah</th>
                                 <th>Total Harga (Rp)</th>
                                 <th>Aksi</th>
@@ -49,13 +49,13 @@
                                     <select name="produk_id[]" class="form-control produk-select" onchange="updateHarga(this)">
                                         <option value="" disabled selected>-- Pilih Produk --</option>
                                         @foreach ($produk as $item)
-                                            <option value="{{ $item->id }}" data-harga="{{ $item->harga_jual }}" data-stok="{{ $item->stok }}">
+                                            <option value="{{ $item->id }}" data-harga="{{ $item->harga }}" data-stok="{{ $item->stok }}">
                                                 {{ $item->nama_produk }} (Stok: {{ $item->stok }})
                                             </option>
                                         @endforeach
                                     </select>
                                 </td>
-                                <td><input type="number" name="harga_jual[]" class="form-control harga-satuan" readonly></td>
+                                <td><input type="number" name="harga_satuan[]" class="form-control harga-satuan" readonly></td>
                                 <td><input type="number" name="jumlah[]" class="form-control jumlah" min="1" oninput="hitungTotal(this)"></td>
                                 <td><input type="number" name="total_harga[]" class="form-control total-harga" readonly></td>
                                 <td><button type="button" class="btn btn-danger" onclick="hapusBaris(this)">Hapus</button></td>
@@ -71,7 +71,7 @@
                         <textarea name="keterangan" class="form-control" rows="3" placeholder="Masukkan keterangan (opsional)"></textarea>
                     </div>
 
-                    @if(Auth::user()->role == 2)
+                    @if(Auth::check() && Auth::user()->role == 2)
                         <div class="alert alert-info">
                             <strong>Catatan:</strong> Permintaan Anda akan ditinjau oleh Admin sebelum dikonfirmasi.
                         </div>
